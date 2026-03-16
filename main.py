@@ -4,18 +4,18 @@ from fasthtml.common import *
 (
     app,
     rt,
-) = fast_app()
+) = fast_app(secret_key="change-me-in-production")
 
-count = 1
 
 @rt("/")
-def get():
+def get(session):
+    count = session.get("count", 0)
     return Div(
         P(
             "Hello World ! ! !",
         ),
         P(
-            f"""Count: {count}""",
+            f"Count: {count}",
             hx_get="/increment"
         ),
         # hx_get="/change",
@@ -29,11 +29,10 @@ def change():
     )
 
 @rt("/increment")
-def increment():
-    global count
-    count += 1
+def increment(session):
+    session["count"] = session.get("count", 0) + 1
     return P(
-        f"""Count: {count}""",
+        f"Count: {session['count']}",
     )
 
 serve()
