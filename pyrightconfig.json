@@ -1,0 +1,15 @@
+{
+  "typeCheckingMode": "basic",
+  "diagnosticSeverityOverrides": {
+    "reportMissingTypeStubs": "none",
+    "reportUnknownVariableType": "none",
+    "reportUnknownMemberType": "none",
+    "reportUnknownArgumentType": "none",
+    "reportUnknownParameterType": "none",
+    "reportUnknownLambdaType": "none",
+    "reportUnknownReturnType": "none",
+    "reportUnknownDecoratorType": "none",
+    "reportUntypedFunctionDecorator": "none",
+    "reportWildcardImportFromLibrary": "none"
+  }
+}
