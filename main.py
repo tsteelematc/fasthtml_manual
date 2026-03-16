@@ -4,19 +4,28 @@ from fasthtml.common import *
 (
     app,
     rt,
-) = fast_app(secret_key="change-me-in-production")
+) = fast_app()
+
+tab_counts: dict[str, int] = {}
 
 
 @rt("/")
-def get(session):
-    count = session.get("count", 0)
+def get():
     return Div(
+        Script("""
+            if (!sessionStorage.getItem('tabId')) {
+                sessionStorage.setItem('tabId', crypto.randomUUID());
+            }
+        """),
         P(
             "Hello World ! ! !",
         ),
         P(
-            f"Count: {count}",
-            hx_get="/increment"
+            "Count: 0",
+            id="count-p",
+            hx_get="/increment",
+            hx_vals="js:{tabId: sessionStorage.getItem('tabId')}",
+            hx_swap="outerHTML",
         ),
         # hx_get="/change",
     )
@@ -29,10 +38,14 @@ def change():
     )
 
 @rt("/increment")
-def increment(session):
-    session["count"] = session.get("count", 0) + 1
+def increment(tabId: str):
+    tab_counts[tabId] = tab_counts.get(tabId, 0) + 1
     return P(
-        f"Count: {session['count']}",
+        f"Count: {tab_counts[tabId]}",
+        id="count-p",
+        hx_get="/increment",
+        hx_vals="js:{tabId: sessionStorage.getItem('tabId')}",
+        hx_swap="outerHTML",
     )
 
 serve()
